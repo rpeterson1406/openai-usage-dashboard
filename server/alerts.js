@@ -39,7 +39,7 @@ export function getAlertConfig() {
   return {
     enabled: process.env.ALERT_ENABLED !== "false",
     threshold: Number(process.env.ALERT_DAILY_SPEND_THRESHOLD || 1),
-    checkIntervalMinutes: Number(process.env.ALERT_CHECK_INTERVAL_MINUTES || 360),
+    checkIntervalMinutes: Number(process.env.ALERT_CHECK_INTERVAL_MINUTES || 1440),
     emailTo: process.env.ALERT_EMAIL_TO || null,
     emailConfigured: isEmailConfigured(),
   };
@@ -149,9 +149,11 @@ export function startSpendAlertScheduler() {
 
   const intervalMs = config.checkIntervalMinutes * 60 * 1000;
   const intervalLabel =
-    config.checkIntervalMinutes >= 60 && config.checkIntervalMinutes % 60 === 0
-      ? `${config.checkIntervalMinutes / 60} hours`
-      : `${config.checkIntervalMinutes} minutes`;
+    config.checkIntervalMinutes === 1440
+      ? "1 day"
+      : config.checkIntervalMinutes >= 60 && config.checkIntervalMinutes % 60 === 0
+        ? `${config.checkIntervalMinutes / 60} hours`
+        : `${config.checkIntervalMinutes} minutes`;
   console.log(
     `[alert] Checking spend every ${intervalLabel} (threshold $${config.threshold}/day → ${config.emailTo})`
   );

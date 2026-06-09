@@ -63,7 +63,7 @@ The server can email you when **today's spend** hits a threshold (default **$1/d
 ```env
 ALERT_DAILY_SPEND_THRESHOLD=1
 ALERT_EMAIL_TO=you@example.com
-ALERT_CHECK_INTERVAL_MINUTES=360
+ALERT_CHECK_INTERVAL_MINUTES=1440
 ALERT_ENABLED=true
 
 SMTP_HOST=smtp.gmail.com
@@ -88,7 +88,7 @@ npm run dev
 You should see a log line like:
 
 ```
-[alert] Checking spend every 6 hours (threshold $1/day → you@example.com)
+[alert] Checking spend every 1 day (threshold $1/day → you@example.com)
 ```
 
 ### 4. Test the alert
@@ -105,7 +105,7 @@ Check today's spend and alert status:
 http://localhost:3001/api/alerts/status
 ```
 
-**Behavior:** One email per day when spend crosses the threshold. The check runs every 6 hours while the server is running.
+**Behavior:** One email per day when spend crosses the threshold. The check runs once per day while the server is running.
 
 ## Notes
 

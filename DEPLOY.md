@@ -21,7 +21,7 @@ git init
 git add .
 git commit -m "Initial commit: OpenAI usage dashboard with email alerts"
 git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/openai-usage-dashboard.git
+git remote add origin https://github.com/rpeterson1406/openai-usage-dashboard.git
 git push -u origin main
 ```
 
@@ -56,7 +56,7 @@ Add every variable from your local `.env`:
 | `OPENAI_ADMIN_KEY` | `sk-admin-...` |
 | `ALERT_DAILY_SPEND_THRESHOLD` | `1` |
 | `ALERT_EMAIL_TO` | `you@gmail.com` |
-| `ALERT_CHECK_INTERVAL_MINUTES` | `360` |
+| `ALERT_CHECK_INTERVAL_MINUTES` | `1440` |
 | `ALERT_ENABLED` | `true` |
 | `SMTP_HOST` | `smtp.gmail.com` |
 | `SMTP_PORT` | `587` |
@@ -75,7 +75,7 @@ Apply to **Production**, **Preview**, and **Development**.
 
 - Dashboard: `https://your-project.vercel.app`
 - Health check: `https://your-project.vercel.app/api/health`
-- Alerts run via Vercel Cron every 6 hours (no server needs to stay on)
+- Alerts run via Vercel Cron **once per day** at 9:00 AM UTC (works on Hobby plan)
 
 ---
 
@@ -84,7 +84,7 @@ Apply to **Production**, **Preview**, and **Development**.
 | Local (`npm run dev`) | Vercel |
 |---|---|
 | Express runs continuously | API runs as serverless functions |
-| Background timer checks spend | Vercel Cron hits `/api/cron/alerts` every 6 hours |
+| Background timer checks spend once per day | Vercel Cron hits `/api/cron/alerts` once per day |
 | `.env` file | Environment variables in Vercel dashboard |
 
 ---
@@ -98,7 +98,7 @@ Apply to **Production**, **Preview**, and **Development**.
 → Open Vercel **Functions** logs for the error details.
 
 **No alert emails on Vercel**
-→ Confirm `CRON_SECRET` is set. Cron jobs require a Vercel plan that supports crons (Pro for frequent crons; Hobby has limits).
+→ Confirm `CRON_SECRET` is set in Vercel env vars and redeploy. Cron runs once daily on Hobby.
 
 **Gmail auth fails**
 → Use a Gmail App Password with no spaces in `SMTP_PASS`.
